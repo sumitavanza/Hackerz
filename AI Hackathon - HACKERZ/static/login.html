@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Transaction Anomaly Detector — Sign In</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+  <link rel="stylesheet" href="/static/login.css" />
+  <!-- GSAP must load synchronously so it's available when login.js runs -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+</head>
+<body class="login-body">
+
+  <div class="login-bg">
+    <div class="bg-grid"></div>
+    <div class="bg-code" aria-hidden="true">
+      01001000 01000001 01000011 01001011 01000101 01010010 01011010
+      0xDEADBEEF  TX_RISK::92  AUTH_FAIL  MFA_DECLINE  IBAN_PK..
+      ATM_GEOJUMP  IF amount &gt;= 5x_avg  THEN  flag()  · 0xFEED
+      0xFA11  CHK_HASH  ROUTE_IBFT  TXN_VEL_60s  CITY_DELTA &gt; 0
+      AUTH_OK  SCORE=98  CLASSIFY=Flagged  RISK_EXPOSURE: 12_500_000
+    </div>
+
+    <!-- Floating warning + dollar icons -->
+    <svg class="float-ic ic-warn ic1" viewBox="0 0 24 24"><path d="M12 2 1 21h22zm0 4 8.5 14.5h-17zM11 10v5h2v-5zm0 6v2h2v-2z"/></svg>
+    <svg class="float-ic ic-warn ic2" viewBox="0 0 24 24"><path d="M12 2 1 21h22zm0 4 8.5 14.5h-17zM11 10v5h2v-5zm0 6v2h2v-2z"/></svg>
+    <svg class="float-ic ic-warn ic3" viewBox="0 0 24 24"><path d="M12 2 1 21h22zm0 4 8.5 14.5h-17zM11 10v5h2v-5zm0 6v2h2v-2z"/></svg>
+    <svg class="float-ic ic-dollar ic4" viewBox="0 0 24 24"><path d="M11 21v-2.06c-2.05-.46-3.6-1.85-3.7-4.04h2.06c.1 1.34 1.06 2.06 2.94 2.06 1.84 0 2.7-.96 2.7-1.86 0-1.04-.85-1.6-3.27-2.18-3.04-.74-4.43-1.96-4.43-3.95 0-1.92 1.55-3.13 3.7-3.55V3h2v2.42c2.06.41 3.36 1.62 3.5 3.55h-2.06c-.05-1.13-.78-2-2.44-2-1.7 0-2.7.78-2.7 1.86 0 .94.66 1.5 3.18 2.06 2.5.56 4.5 1.5 4.5 4.06 0 1.96-1.5 3.18-3.7 3.6V21z"/></svg>
+    <svg class="float-ic ic-dollar ic5" viewBox="0 0 24 24"><path d="M11 21v-2.06c-2.05-.46-3.6-1.85-3.7-4.04h2.06c.1 1.34 1.06 2.06 2.94 2.06 1.84 0 2.7-.96 2.7-1.86 0-1.04-.85-1.6-3.27-2.18-3.04-.74-4.43-1.96-4.43-3.95 0-1.92 1.55-3.13 3.7-3.55V3h2v2.42c2.06.41 3.36 1.62 3.5 3.55h-2.06c-.05-1.13-.78-2-2.44-2-1.7 0-2.7.78-2.7 1.86 0 .94.66 1.5 3.18 2.06 2.5.56 4.5 1.5 4.5 4.06 0 1.96-1.5 3.18-3.7 3.6V21z"/></svg>
+    <svg class="float-ic ic-shield ic6" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5z"/></svg>
+
+    <div class="orb orb-violet"></div>
+    <div class="orb orb-blue"></div>
+    <div class="orb orb-cyan"></div>
+  </div>
+
+  <main class="login-shell">
+    <div class="login-card">
+      <div class="login-brand">
+        <div class="brand-logo">ST</div>
+        <div>
+          <div class="brand-name">Smart Transaction</div>
+          <div class="brand-sub">Anomaly Detector · HACKERZ</div>
+        </div>
+      </div>
+
+      <h1 class="login-title">Welcome back</h1>
+      <p class="login-sub">Sign in to access the operations dashboard.</p>
+
+      <form id="loginForm" autocomplete="off">
+        <label class="field">
+          <span class="field-label">Username</span>
+          <input id="loginUsername" type="text" autocomplete="username" required />
+        </label>
+
+        <label class="field">
+          <span class="field-label">Password</span>
+          <input id="loginPassword" type="password" autocomplete="current-password" required />
+        </label>
+
+        <button id="loginBtn" type="submit" class="btn btn-primary login-submit">
+          <span class="btn-label">Sign in</span>
+          <span class="spinner hidden"></span>
+        </button>
+
+        <p id="loginError" class="login-error hidden"></p>
+      </form>
+
+      <div class="login-hint glass-hint">
+        <p class="hint-title">Demo credentials</p>
+        <ul>
+          <li><strong>admin</strong> / <code>admin123</code> &nbsp;(Administrator)</li>
+          <li><strong>analyst</strong> / <code>analyst123</code> &nbsp;(Fraud Analyst)</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="login-footer">© 2026 FraudLens · Built with Claude Code</p>
+  </main>
+
+  <script src="/static/login.js"></script>
+</body>
+</html>

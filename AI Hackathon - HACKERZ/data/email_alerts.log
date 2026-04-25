@@ -1,0 +1,176 @@
+==============================================================================
+[2026-04-25T16:00:37] To: rehan.ahmed@avanzasolutions.com
+Subject: [FraudLens] FLAGGED — POS PKR 58,145.65 on ACC01031
+
+[ HACKERZ ]  FraudLens runtime alert
+=====================================
+
+Classification : Flagged
+Risk score     : 88
+Flag type      : duplicate_60s
+Reason         : Flagged: Duplicate transaction within 60 seconds; second transaction within 41s on the same account.
+
+Transaction    : TXN14837112
+Time           : 2026-04-25T16:00:37
+Account        : ACC01031  (•••• 4714)
+Amount         : PKR 58,145.65
+Channel        : POS
+City           : Faisalabad
+Device         : DEV-CD83
+
+-- FraudLens (automated alert)
+
+==============================================================================
+[2026-04-25T16:04:55] To: rehan.ahmed@avanzasolutions.com
+Subject: [FraudLens] FLAGGED — Mobile Banking PKR 283,204.47 on ACC01031
+
+[ HACKERZ ]  FraudLens runtime alert
+=====================================
+
+Classification : Flagged
+Risk score     : 98
+Flag type      : amount_5x_avg
+Reason         : Flagged: Amount 5x above account's 30-day average; amount 13.3x the account's 30-day average (PKR 283,204); rapid sequence in different cities.
+
+Transaction    : TXN15094315
+Time           : 2026-04-25T16:04:54
+Account        : ACC01031  (•••• 4714)
+Amount         : PKR 283,204.47
+Channel        : Mobile Banking
+City           : Dubai  (international)
+Device         : DEV-DC03
+
+-- FraudLens (automated alert)
+
+==============================================================================
+[2026-04-25T16:05:11] To: rehan.ahmed@avanzasolutions.com
+Subject: [FraudLens] FLAGGED — IBFT PKR 592,589.39 on ACC01035
+
+[ HACKERZ ]  FraudLens runtime alert
+=====================================
+
+Classification : Flagged
+Risk score     : 88
+Flag type      : amount_5x_avg
+Reason         : Flagged: Amount 5x above account's 30-day average; amount 203.8x the account's 30-day average (PKR 592,589).
+
+Transaction    : TXN15110513
+Time           : 2026-04-25T16:05:10
+Account        : ACC01035  (•••• 2964)
+Amount         : PKR 592,589.39
+Channel        : IBFT
+City           : Sialkot
+Device         : DEV-F336
+
+-- FraudLens (automated alert)
+
+==============================================================================
+[2026-04-25T16:05:26] To: rehan.ahmed@avanzasolutions.com
+Subject: [FraudLens] FLAGGED — Mobile Banking PKR 11,914.69 on ACC01013
+
+[ HACKERZ ]  FraudLens runtime alert
+=====================================
+
+Classification : Flagged
+Risk score     : 88
+Flag type      : duplicate_60s
+Reason         : Flagged: Duplicate transaction within 60 seconds; second transaction within 39s on the same account.
+
+Transaction    : TXN15126587
+Time           : 2026-04-25T16:05:26
+Account        : ACC01013  (•••• 6072)
+Amount         : PKR 11,914.69
+Channel        : Mobile Banking
+City           : Faisalabad
+Device         : DEV-C46D
+
+-- FraudLens (automated alert)
+
+==============================================================================
+[2026-04-25T16:07:08] To: regester0000@gmail.com
+Subject: [FraudLens] FLAGGED — IBFT PKR 750,000.00 on ACC01234
+
+[ HACKERZ ]  FraudLens runtime alert
+=====================================
+
+Classification : Flagged
+Risk score     : 95
+Flag type      : offhours_high_value
+Reason         : Test alert from FraudLens — confirms your alert pipeline is wired up.
+
+Transaction    : TXN-TEST-0001
+Time           : 2026-04-25T16:07:08
+Account        : ACC01234  (•••• 4242)
+Amount         : PKR 750,000.00
+Channel        : IBFT
+City           : Karachi
+Device         : DEV-TEST
+
+-- FraudLens (automated alert)
+
+==============================================================================
+[2026-04-25T16:07:12] To: regester0000@gmail.com
+Subject: [FraudLens] FLAGGED — IBFT PKR 750,000.00 on ACC01234
+
+[ HACKERZ ]  FraudLens runtime alert
+=====================================
+
+Classification : Flagged
+Risk score     : 95
+Flag type      : offhours_high_value
+Reason         : Test alert from FraudLens — confirms your alert pipeline is wired up.
+
+Transaction    : TXN-TEST-0001
+Time           : 2026-04-25T16:07:11
+Account        : ACC01234  (•••• 4242)
+Amount         : PKR 750,000.00
+Channel        : IBFT
+City           : Karachi
+Device         : DEV-TEST
+
+-- FraudLens (automated alert)
+
+==============================================================================
+[2026-04-25T16:07:26] To: regester0000@gmail.com
+Subject: [FraudLens] FLAGGED — IBFT PKR 68,814.83 on ACC01020
+
+[ HACKERZ ]  FraudLens runtime alert
+=====================================
+
+Classification : Flagged
+Risk score     : 82
+Flag type      : amount_5x_avg
+Reason         : Flagged: Amount 5x above account's 30-day average; amount 6.8x the account's 30-day average (PKR 68,815).
+
+Transaction    : TXN15243583
+Time           : 2026-04-25T16:07:23
+Account        : ACC01020  (•••• 8481)
+Amount         : PKR 68,814.83
+Channel        : IBFT
+City           : Hyderabad
+Device         : DEV-D239
+
+-- FraudLens (automated alert)
+
+==============================================================================
+[2026-04-25T16:07:42] To: regester0000@gmail.com
+Subject: [FraudLens] FLAGGED — ATM PKR 61,210.28 on ACC01026
+
+[ HACKERZ ]  FraudLens runtime alert
+=====================================
+
+Classification : Flagged
+Risk score     : 96
+Flag type      : rapid_atm_geo
+Reason         : Flagged: Rapid ATM withdrawals across different cities; amount 12.7x the account's 30-day average (PKR 61,210); rapid sequence in different cities.
+
+Transaction    : TXN15262622
+Time           : 2026-04-25T16:07:42
+Account        : ACC01026  (•••• 2674)
+Amount         : PKR 61,210.28
+Channel        : ATM
+City           : Rawalpindi
+Device         : DEV-B1ED
+
+-- FraudLens (automated alert)
+

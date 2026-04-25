@@ -1,0 +1,266 @@
+================================================================================
+SMART TRANSACTION ANOMALY DETECTOR (STAD)  ·  HACKERZ  ·  C-01
+RUN-FROM-SCRATCH GUIDE
+================================================================================
+
+
+PREREQUISITES
+-------------
+  - Windows 10 / 11, macOS, or Linux
+  - Python 3.10 or later  (3.13 recommended; tested)
+  - ~ 800 MB free disk space (for dependencies + generated data)
+  - Internet (only the first time, to download pip packages)
+  - A modern browser (Chrome, Edge, Firefox)
+
+
+STEP 1  ·  GET THE PROJECT
+--------------------------
+Place the project folder anywhere convenient, e.g.
+
+    E:\AI Hackathon project 2\
+
+Open a terminal AT THE PROJECT ROOT.  All commands below assume you are in
+that directory.
+
+    Windows PowerShell  :  cd "E:\AI Hackathon project 2"
+    Windows CMD         :  cd /d "E:\AI Hackathon project 2"
+    macOS / Linux       :  cd "/path/to/AI Hackathon project 2"
+
+
+STEP 2  ·  CREATE A PYTHON VIRTUAL ENVIRONMENT (recommended)
+------------------------------------------------------------
+    python -m venv .venv
+
+Activate it:
+    Windows PowerShell  :  .venv\Scripts\Activate.ps1
+    Windows CMD         :  .venv\Scripts\activate.bat
+    macOS / Linux       :  source .venv/bin/activate
+
+Your prompt should now show "(.venv)" prefix.
+
+    NOTE  ·  if PowerShell blocks activation with an execution-policy error,
+    run this once (as your user) and reopen PowerShell:
+        Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
+
+
+STEP 3  ·  INSTALL DEPENDENCIES
+-------------------------------
+    pip install -r requirements.txt
+
+This installs:
+  - fastapi, uvicorn, starlette        (web server)
+  - scikit-learn, pandas, numpy        (ML pipeline)
+  - itsdangerous                       (signed session cookies)
+  - python-multipart                   (file upload support)
+  - pydantic, joblib                   (model + validation)
+
+
+STEP 4  ·  (OPTIONAL)  CONFIGURE EMAIL ALERTS
+---------------------------------------------
+The app runs without any email setup — every alert is appended to
+data/email_alerts.log as a fallback.  To enable real email delivery via
+Gmail / Office 365 / SMTP:
+
+    1. Copy the template:
+           Windows  :  copy .env.example .env
+           macOS/Linux :  cp .env.example .env
+
+    2. Edit .env with your SMTP credentials:
+
+           SMTP_HOST=smtp.gmail.com
+           SMTP_PORT=587
+           SMTP_USER=your.address@gmail.com
+           SMTP_PASS=xxxxxxxxxxxxxxxx          (16-char Gmail App Password)
+           SMTP_TLS=true
+           ALERT_FROM=your.address@gmail.com
+           ALERT_TO=secondary.cc@gmail.com     (optional, comma-separated)
+
+    Gmail tip:  enable 2-Factor Authentication on the account, then create
+                an App Password at  https://myaccount.google.com/apppasswords
+
+
+STEP 5  ·  ONE-TIME BOOTSTRAP  (data + model + DB + users)
+----------------------------------------------------------
+    python -m backend.setup
+
+What this does:
+  1. Generates 12,240 synthetic banking transactions in PKR with all 5
+     anomaly scenarios injected (duplicate-60s, 5x-avg, off-hours-high,
+     rapid-ATM-geo, first-international).
+  2. Trains a RandomForest classifier and saves it to
+        models/fraud_model.pkl
+  3. Creates the SQLite database at
+        data/fraudlens.db
+  4. Seeds two demo users:
+
+         admin    /  admin123      (Administrator)
+         analyst  /  analyst123    (Fraud Analyst)
+
+  5. Scores the initial batch and loads it into the DB.
+
+  Expect ~ 30–60 seconds.  Final output prints F1 ~ 0.94 and recall ~ 0.99.
+
+
+STEP 6  ·  START THE SERVER
+---------------------------
+    python -m uvicorn backend.main:app --reload
+
+You should see:
+    INFO:     Uvicorn running on http://127.0.0.1:8000
+    INFO:     Application startup complete.
+
+Press Ctrl + C to stop.
+
+To use a different port (e.g. when 8000 is busy):
+    python -m uvicorn backend.main:app --reload --port 8765
+
+
+STEP 7  ·  OPEN THE DASHBOARD
+-----------------------------
+Browser  ->  http://localhost:8000
+
+You'll be redirected to the login page.  Sign in with:
+
+    Username  :  admin
+    Password  :  admin123
+
+
+STEP 8  ·  DEMO WALKTHROUGH
+---------------------------
+1. LIVE FEED tab
+   Click "Start Stream"
+     -> One transaction every 1.5 seconds
+     -> Flagged rows flash violet and (if granted) trigger a desktop push
+     -> Click any row to open the explainable detail card
+
+2. QUEUE tab
+   Set filters (Class, Channel, Flag Type, From / To dates, free-text search)
+     -> Click "Apply"
+     -> Click "Export CSV" in the header to download the filtered view
+
+3. METRICS tab
+   - KPI cards (Total / Flagged / Suspicious / Recall / Risk Exposure)
+   - Classification donut, per-channel bar chart, flag-type distribution
+
+4. TOOLS tab
+   - Email alert settings (recipient, severity, cooldown, min amount)
+   - Send test alert  /  Send test push notification
+   - Toggle "Auto-pop on new alerts" for live push
+   - Generate a fresh batch / upload your own CSV
+
+
+INSPECTING THE DATABASE FROM A TERMINAL
+---------------------------------------
+A small CLI helper queries SQLite without needing the dashboard:
+
+    python tools\db_inspect.py recent          last 20 ingested
+    python tools\db_inspect.py recent 100      last 100
+    python tools\db_inspect.py flagged         recent flagged + suspicious
+    python tools\db_inspect.py today           everything ingested today
+    python tools\db_inspect.py last-hour       last 60 minutes
+    python tools\db_inspect.py count           totals + risk exposure
+    python tools\db_inspect.py channels        per-channel volume + flag rate
+    python tools\db_inspect.py show TXN0200748 one row + parsed explanation
+    python tools\db_inspect.py sql "SELECT classification, COUNT(*) FROM transactions GROUP BY classification"
+
+
+REGENERATE / RESET
+------------------
+    Regenerate batch (in dashboard)  :  Tools tab -> Generate & Score
+    Regenerate batch (CLI)           :  python -m backend.setup
+    Reset everything                 :  delete data\*.db, models\*.pkl,
+                                        then re-run python -m backend.setup
+
+
+TROUBLESHOOTING
+---------------
+- Port 8000 is busy
+    python -m uvicorn backend.main:app --reload --port 8765
+
+- Login button or KPIs invisible after a code change
+    Hard-refresh the browser  ->  Ctrl + Shift + R
+
+- KPIs show "–" (em-dash) and never update
+    Backend not running, or setup never executed.
+        python -m backend.setup
+        python -m uvicorn backend.main:app --reload
+
+- "ModuleNotFoundError: fastapi" or similar
+    Virtualenv not activated (see Step 2) or dependencies missing (Step 3)
+
+- Emails logged to file but never delivered
+    SMTP credentials missing / incorrect.  Generate a fresh Gmail App
+    Password and update .env.  Alerts always go to data/email_alerts.log
+    as fallback.
+
+- 535 BadCredentials from Gmail
+    The Gmail account needs 2-Factor Authentication ON, and the password
+    must be a 16-char App Password (no spaces).
+
+- Push notifications never fire
+    Enable them in the browser:  Tools tab -> "Enable desktop alerts"
+    Then check OS-level notification settings (Windows Focus Assist may
+    block them).
+
+
+PROJECT STRUCTURE
+-----------------
+    .env.example            SMTP config template (safe to commit)
+    .gitignore
+    BRD.md                  Markdown source of the BRD
+    README.md
+    requirements.txt        pip dependencies
+    HOW_TO_RUN.txt          this file
+
+    backend/                FastAPI app + ML pipeline
+        setup.py            one-shot bootstrap (data + model + DB + users)
+        main.py             FastAPI app
+        data_generator.py   synthetic banking transactions + 5 scenarios
+        train_model.py      RandomForest training
+        scoring.py          ML + rule fusion
+        rules.py            5 deterministic anomaly rules
+        explainer.py        plain-English reason builder
+        stream.py           SSE live-stream simulator
+        notifier.py         SMTP email + always-CC + cooldown
+        db.py               SQLite schema, queries, metrics
+        auth.py             PBKDF2 password hashing + session helpers
+
+    static/                 Frontend (HTML / CSS / JS)
+        login.html          login page
+        index.html          dashboard
+        app.js              GSAP, SSE, push, CSV export
+        login.js            text-scramble + parallax animations
+        style.css           dark theme
+        login.css           login-page styling
+
+    tools/
+        db_inspect.py       CLI helper for the SQLite DB
+
+    data/                   generated CSVs + DB (gitignored)
+    models/                 trained model artefacts (gitignored)
+
+    Presentation/           submission deliverables
+        STAD_BRD.pdf                Business Requirements Document
+        STAD_Hackathone.pptx        10-slide pitch deck
+        STAD_Architecture.png       3-layer system architecture diagram
+        generate_*.py / .js         regenerator scripts
+
+
+CREDENTIALS
+-----------
+Demo logins (seeded by Step 5):
+
+    admin    /  admin123       (role: admin)
+    analyst  /  analyst123     (role: analyst)
+
+
+CONTACT
+-------
+Team:        HACKERZ
+Project:     C-01  ·  Smart Transaction Anomaly Detector
+Contact:     rehan.ahmed@avanzasolutions.com
+             Jawaid.rehman@avanzasolutions.com
+
+
+END OF FILE
+================================================================================
